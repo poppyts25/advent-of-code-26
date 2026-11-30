@@ -1,0 +1,72 @@
+# Advent of Code 2025 - Day 1 
+
+
+# Part 1: Count how many times the dial reaches 0 after processing all rotations
+
+# set initial dial position and count of times it reaches 0
+dial = 50
+count = 0
+
+# Open file containing input rotations
+f = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2025-day-1-input.txt", "r")
+
+# check each line and update dial
+for line in f:
+    line = line.strip()
+    if line[0] == "R":
+        dial += int(line[1:])
+    else:
+        dial -= int(line[1:])
+
+    # ensure dial stays within 0-99 range
+    dial = dial % 100  
+
+    # increment count if dial reaches 0
+    if dial == 0:
+        count += 1
+
+print("Part 1: The dial reached 0 a total of", count, "times.")
+f.close()
+
+
+# Part 2: count number of times 0 is pointed at
+dial = 50
+count = 0
+
+# Open file containing input rotations
+f = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2025-day-1-input.txt", "r")
+
+# check each line and update dial
+for line in f:
+    prev = dial
+    line = line.strip()
+    if line[0] == "R":
+        dist = int(line[1:])
+        sign = 1
+    else:
+        dist = int(line[1:])
+        sign = -1
+
+    # check for full rotations
+    d = (dist // 100)
+    count += d
+
+    # calculate new dial position after accounting for full rotations
+    new_dist = dist - (d * 100)
+    dial += sign*new_dist
+
+    # check if dial has passed 0
+    if dial > 100:
+        count +=1
+    elif dial < 0 and prev != 0:
+        count += 1
+    elif dial % 100 == 0:
+        count += 1
+
+    # dial must be 0-99
+    dial = dial % 100
+
+print("Part 2: The dial passed 0 a total of", count, "times.")
+f.close()
+
+
