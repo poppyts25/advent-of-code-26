@@ -1,0 +1,51 @@
+# Advent of code 2026 - Day 1
+def main():
+    f = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2026-day-1-input.txt", "r")
+    print("The answer to part 1 is:", part1(f))
+    f.close()
+
+    f2 = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2026-day-1-input.txt", "r")
+    print("The answer to part 2 is:", part2(f2))
+    f2.close()
+
+# Part 1
+def part1(input):
+    # create dictionary to store numbers in file and their counts
+    num_dict = {}
+    for line in input:
+        num = int(line)
+        num_dict[num] = num_dict.get(num, 0) + 1
+
+    # get 3 most common numbers and their counts
+    most_common = sorted(num_dict.items(), key=lambda x: x[1], reverse=True)[:3]
+    print("Part 1: The three most common numbers and their counts are:")
+    total = 1
+
+    # multiply the three most common ids together
+    for num, count in most_common:  
+        print(f"Number: {num}, Count: {count}")
+        total *= num
+
+    return total
+ # Part 2
+def part2(input):
+    # create dictionary to store numbers in file and their counts
+    num_dict = {}
+    for line in input:
+        num = int(line)
+        num_dict[num] = num_dict.get(num, 0) + 1
+
+    # get 3 least common numbers and their counts
+    least_common = sorted(num_dict.items(), key=lambda x: x[1], reverse=False)[:3]
+    print("Part 2: The three least common numbers and their counts are:", least_common)
+    total = 1
+
+    # multiply the three least common ids together
+    for num, count in least_common:  
+        print(f"Number: {num}, Count: {count}")
+        total *= num
+
+    return total
+
+if __name__ == "__main__":
+    main()
