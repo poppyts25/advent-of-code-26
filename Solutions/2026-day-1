@@ -1,12 +1,10 @@
 # Advent of code 2026 - Day 1
 def main():
-    f = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2026-day-1-input.txt", "r")
-    print("The answer to part 1 is:", part1(f))
+    f = open("Inputs\\2026-day-1-input.txt", "r")
+    data = f.readlines()
+    print("The answer to part 1 is:", part1(data))
+    print("The answer to part 2 is:", part2(data))
     f.close()
-
-    f2 = open("C:\\Users\\poppy\\OneDrive\\Desktop\\advent-of-code-26\\Inputs\\2026-day-1-input.txt", "r")
-    print("The answer to part 2 is:", part2(f2))
-    f2.close()
 
 # Part 1
 def part1(input):

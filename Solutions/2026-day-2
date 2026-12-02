@@ -1,0 +1,94 @@
+# day 2
+
+def main():
+    f = open("Inputs\\2026-day-2-input.txt", "r")
+    data = f.read()
+
+    print("Distance for part 1:", part1(data))
+    print("Distance for part 2:", part2(data))
+    f.close()
+
+# part 1
+def part1(data):
+    current = "r"
+    distance = 0
+    for char in data:
+        if char in ["r", "o", "y", "g", "b", "v"]:
+            distance += find_distance(current, char)
+            current = char
+    return distance
+
+# calculate distance between two colours
+def find_distance(current, target):
+    # red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
+
+    # if the current colour is the same as the target colour, return 6
+    if current == target:
+        return 6
+    else:
+        # convert current colour to index
+        current_index = colour_to_index(current)
+
+        # convert target colour to index
+        target_index = colour_to_index(target)
+
+        # calculate distance
+        if current_index < target_index:
+            return target_index - current_index
+        else:
+            return 6 - (current_index - target_index)
+
+# helper function to convert colour to index
+def colour_to_index(colour):
+    match colour:
+        case "r":
+            return 0
+        case "o":
+            return 1
+        case "y":
+            return 2
+        case "g":
+            return 3
+        case "b":
+            return 4
+        case "v":
+            return 5
+        case _:
+            raise ValueError(f"Invalid colour: {colour}")
+
+# part 2 - rearrange for longest input
+def part2(data):
+    current = "r"
+    distance = 0
+    new_input = ""
+    # rearrance the input to be in the order of red, violet, blue, green, yellow, orange
+    # count how many reds are in the input
+    red_count = data.count("r")
+    new_input += "r" * red_count
+    # count how many violets are in the input
+    violet_count = data.count("v")
+    new_input += "v" * violet_count
+    # count how many blues are in the input
+    blue_count = data.count("b")
+    new_input += "b" * blue_count
+    # count how many greens are in the input
+    green_count = data.count("g")
+    new_input += "g" * green_count
+    # count how many yellows are in the input
+    yellow_count = data.count("y")
+    new_input += "y" * yellow_count
+    # count how many oranges are in the input
+    orange_count = data.count("o")
+    new_input += "o" * orange_count
+
+    print("New input for part 2:", new_input)
+
+    # calculate distance for new input
+    for char in new_input:
+        if char in ["r", "o", "y", "g", "b", "v"]:
+            distance += find_distance(current, char)
+            current = char
+    return distance
+
+if __name__ == "__main__":
+    main()
