@@ -1,0 +1,71 @@
+# day 3
+from matplotlib import lines
+
+
+def main():
+    f = open("Inputs\\2026-day-3-input.txt", "r")
+    data = f.read()
+    print("The answer to part 1 is:", part1(data))
+    print("The answer to part 2 is:", part2(data))
+    f.close()
+
+# part 1 - count squares of trees
+def part1(data):
+    # split data into 2d array
+    grid = []
+    for line in data.splitlines():
+        line_chars = []
+        for char in line:
+            line_chars.append(char)
+        grid.append(line_chars)
+
+    # check if each tree is part of a square
+    num_squares = 0
+    for i in range(len(grid)):
+        for j in range(len(grid[i])):
+            dist = 1
+            while True:
+                if grid[i][j] == "#":
+                    if i+dist < len(grid) and j+dist < len(grid[i]):
+                        if grid[i+dist][j] == "#" and grid[i][j+dist] == "#" and grid[i+dist][j+dist] == "#":
+                            num_squares += 1
+                dist += 1
+                if i+dist >= len(grid) or j+dist >= len(grid[i]):
+                    break
+
+    return num_squares
+
+# part 2 - count squares including rotations
+def part2(data):
+    # split data into 2d array
+        grid = []
+        for line in data.splitlines():
+            line_chars = []
+            for char in line:
+                line_chars.append(char)
+            grid.append(line_chars)
+    
+        # check if each tree is part of a square
+        num_squares = 0
+        for i in range(len(grid)):
+            for j in range(len(grid[i])):
+                dist = 1
+                while True: # increments distance
+                    rotation = 0
+                    while j+dist-rotation < len(grid[i]) and i+dist+rotation < len(grid) and j-rotation >= 0: # increments rotation
+                        if grid[i][j] == "#":
+                            if i+dist+rotation < len(grid) and j+dist-rotation < len(grid[i]) and j+dist-rotation >= 0:
+                                if grid[i+dist][j-rotation] == "#" and grid[i+rotation][j+dist] == "#" and grid[i+dist+rotation][j+dist-rotation] == "#":
+                                    num_squares += 1
+
+                        rotation += 1
+                
+                    dist += 1
+
+                    if i+dist >= len(grid) or j+dist >= len(grid[i]):
+                        break
+    
+        return num_squares
+
+if __name__ == "__main__":
+    main()
