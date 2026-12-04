@@ -1,0 +1,95 @@
+# day 4
+
+def main():
+    f = open("Inputs\\2026-day-4-input.txt", "r")
+    data = f.read().splitlines()
+    print("part 1 answer: ", part1(data))
+    print("part 2 answer: ", part2(data))
+    f.close()
+
+def part1(data):
+    total_instructions = 0
+    for line in data:
+        # calculate minimum number of instructions for each line
+        min_instructions = 1 # must be at least 1
+        # split line into parts
+        split_line = []
+        for char in line:
+            split_line.append(char)
+        # if all characters are the same or a ? then only 1 instruction is needed    
+        if not check_chars(split_line):  
+            min_instructions += 1
+  
+            while True:
+                
+                # split line into min_instructions parts
+                parts = []
+                for i in range(len(line)):
+                    part_index = i % min_instructions
+                    if len(parts) <= part_index:
+                        parts.append([])
+                    parts[part_index].append(line[i])
+
+                is_valid = True
+                for part in parts:
+                    is_valid = is_valid and check_chars(part)
+
+                if is_valid:
+                    break
+
+                min_instructions += 1
+
+        total_instructions += min_instructions
+    return total_instructions
+
+# part 2
+def part2(data):
+    total_instructions = 0
+    # remove new lines from data
+    new_data = ""
+    for line in data:
+        new_data += line.strip()
+
+    # calculate minimum number of instructions for each line
+    min_instructions = 1 # must be at least 1
+    # split line into parts
+    split_line = []
+    for char in new_data:
+        split_line.append(char)
+    # if all characters are the same or a ? then only 1 instruction is needed    
+    if not check_chars(split_line):  
+        min_instructions += 1
+
+        while True:
+            
+            # split line into min_instructions parts
+            parts = []
+            for i in range(len(new_data)):
+                part_index = i % min_instructions
+                if len(parts) <= part_index:
+                    parts.append([])
+                parts[part_index].append(new_data[i])
+            is_valid = True
+            for part in parts:
+                is_valid = is_valid and check_chars(part)
+
+            if is_valid:
+                break
+
+            min_instructions += 1
+
+    total_instructions += min_instructions
+    return total_instructions
+
+# helper function to check all given characters are the same or a ?
+def check_chars(chars):
+    char_set = set(chars)
+    if len(char_set) == 1:
+        return True
+    if len(char_set) == 2 and '?' in char_set:
+        return True
+    else:
+        return False
+
+if __name__ == "__main__":
+    main()
